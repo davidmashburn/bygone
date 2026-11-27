@@ -1,9 +1,10 @@
 # Repository search prototype
 
-Bygone exposes a read-only desktop **Edit → Search in Files…** workflow backed
+Bygone's desktop **Edit → Search in Files…** workflow is backed
 by the host-side `rg --json` adapter. Choose an explicit root, enter a query,
 and run the search; results stream into a bounded panel and open as read-only
-single-panel source views at the exact matched line.
+single-panel source views at the exact matched line. Search and navigation are
+read-only; the separate replacement flow below can write selected files.
 
 After a complete case-sensitive literal search, enter replacement text and
 choose **Preview Replace**. The preview groups occurrences by file and allows
@@ -31,9 +32,9 @@ match semantics must not diverge from ripgrep search results.
 
 ## Distribution decision
 
-Bygone currently requires a detected system `rg`. It
-requires ripgrep 14 or newer, uses `BYGONE_RG_PATH` as an explicit executable
-override, and exposes **Help → Repository Search Status…**. **Search in Files…**
+Bygone requires a detected system ripgrep 14 or newer, uses `BYGONE_RG_PATH`
+as an executable override, and exposes **Help → Repository Search Status…**.
+**Search in Files…**
 routes to that status when the capability is unavailable. Missing,
 unparseable, and unsupported versions are explicit capability states. Bygone
 does not silently use a different regex/search engine.

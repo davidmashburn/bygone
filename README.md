@@ -18,7 +18,14 @@ Bygone is a VS Code extension and standalone desktop app for visual diff and fil
 
 ![Bygone screenshot](./media/bygone-screenshot.png)
 
-Explore the [51-step product tour](docs/tours/product/0.13.2/README.md), including comparison, VS Code editing, dependency graphs, pull-request review, and the reader path for optional proof.
+Explore the [51-step product tour](docs/tours/product/0.13.5/README.md) for comparisons, VS Code editing, dependency graphs, pull-request review, and optional evidence paths. The tour's versioned guide records when its screenshots were captured.
+
+## Find your workflow
+
+- [Build and run from source](#install-for-development) or [package for distribution](#package-for-external-use).
+- [Explore comparisons and history](docs/explore.md), [review a pull request](#review-a-pull-request), or [follow the active VS Code editor](#follow-the-active-vs-code-editor).
+- [Read and author tours](docs/present.md), [share them](docs/sharing-tours.md), or [check their evidence](docs/tour-checks.md).
+- Consult the [codebase guide](CODEBASE.md) for architecture and the [release procedure](docs/releasing.md) for publishing.
 
 ## Features
 
@@ -31,69 +38,9 @@ Explore the [51-step product tour](docs/tours/product/0.13.2/README.md), includi
 
 ## Status
 
-This project is usable as a VS Code extension and standalone desktop app. The two-way diff and git history flows are the most complete. The multi-panel view is diff-focused, not a merge tool.
+Bygone runs as a VS Code extension and standalone desktop app. Two-way diff and Git history are the most complete workflows. Multi-panel views compare versions; merge tooling is not exposed.
 
-## Change blocks and inline highlighting
-
-Hover a changed block on either side or its gutter connector to show copy arrows.
-Moving the text cursor into a changed block or jumping to a change also shows them.
-Each arrow stays beside its source block's first line: the left arrow points right,
-and the right arrow points left. Clicking copies that block to the opposite panel;
-arrows targeting a read-only panel are disabled.
-
-A touching run of deletions and insertions forms one blue replacement block,
-even when the text has no matching words. One-sided changes stay green. Green
-and blue blocks can still touch; exactly matching lines separate change regions.
-When an unpaired gap contains exactly one line on each side, those lines are
-compared for inline highlighting. Larger ambiguous gaps keep conservative line
-alignment within their blue block. A short statement expanded from one line to
-several, or collapsed back to one, is compared as a whole for inline highlights
-when the combined text is similar enough. This preserves the line alignment and
-the inline highlighting length limit.
-
-Multi-panel comparisons show changes from all adjacent pairs. A shared panel
-shows the union of changed lines and words, with overlaps painted once. A line
-that is one-sided in one pair and replaced in another uses replacement blue;
-connectors in each gutter still describe that pair. **Focus selected pair** is off
-by default. Turn it on to show only the selected pair's highlights and connectors,
-then select another gutter to inspect that comparison with its own block colors.
-Toggling focus preserves your scroll position. Previous/next change always follows the selected pair.
-Directory and file views share the **Visible panels** setting (2, 3, 4, or Fit),
-so opening a file or returning to its directory keeps the chosen density.
-New three-way and four-way comparisons start with 3 and 4 panels selected.
-Those counts stay visible even in tight windows; choose **Fit** for automatic
-width-based adjustment. You can still select a smaller count manually.
-
-Bygone matches words first, then uses **edge trimming** inside each replacement:
-leave the longest identical beginning and ending unhighlighted, and highlight
-the remaining middle. The beginning and ending never overlap. If one complete
-text is a prefix or suffix of the other, keep it unhighlighted: `Name` → `NewName`
-shows `Name` → `[New]Name`. If either edge works, or otherwise when matching edges
-overlap, prefer the beginning. Adjacent removed
-and inserted tokens form one replacement until an unchanged token separates them.
-
-Brackets below represent the stronger inline highlight:
-
-| Change | Highlighted result |
-| --- | --- |
-| `oldName` → `newName` | `[old]Name` → `[new]Name` |
-| `nameOld` → `nameNew` | `name[Old]` → `name[New]` |
-| `userCount` → `usersCount` | `userCount` → `user[s]Count` |
-| `userStatisticalCount` → `userMetricsCount` | `user[Statistical]Count` → `user[Metrics]Count` |
-| `oldNameOld` → `newNameNew` | `[oldNameOld]` → `[newNameNew]` |
-
-This handles a single contiguous edit anywhere in a replacement. It does not
-search for unchanged text inside the remaining middle: multiple separated edits
-within one word highlight everything from the first difference through the last.
-It also makes no semantic judgment: `timeoutMs` → `timeoutSeconds` preserves the
-shared final `s`, showing `timeout[M]s` → `timeout[Second]s`.
-
-Highlight boundaries preserve whole displayed Unicode characters, including
-combining accents and emoji. Edge trimming changes inline emphasis, not line
-pairing or block colors. Existing whitespace-only highlighting and limits on
-inline highlighting for long lines still apply.
-
-## Install For Development
+## Install for development
 
 Install dependencies and compile:
 
@@ -249,9 +196,9 @@ open /Applications/Bygone.app
 
 Or right-click the app → **Open** once, or allow it under **System Settings → Privacy & Security**.
 
-## Package For External Use
+## Package for external use
 
-This repo is set up for local/private packaging. A typical release flow is:
+Build an installable VS Code extension package locally:
 
 ```bash
 npm install
@@ -329,7 +276,7 @@ In the standalone window, you can also drag and drop:
 - 3 or more files to open a multi-panel compare
 - 3 directories to open a three-directory compare
 
-## Git Difftool
+## Git difftool
 
 Bygone can be launched from `git difftool` through either the standalone app or the VS Code extension.
 
@@ -452,6 +399,66 @@ the working counterpart, and return to the original review. See the
 See the [integration contract and verification record](docs/vscode-integration.md)
 for snapshot/edit safeguards, analysis budgets and reproducible Extension Host tests.
 
+## Change blocks and inline highlighting
+
+Hover a changed block on either side or its gutter connector to show copy arrows.
+Moving the text cursor into a changed block or jumping to a change also shows them.
+Each arrow stays beside its source block's first line: the left arrow points right,
+and the right arrow points left. Clicking copies that block to the opposite panel;
+arrows targeting a read-only panel are disabled.
+
+A touching run of deletions and insertions forms one blue replacement block,
+even when the text has no matching words. One-sided changes stay green. Green
+and blue blocks can still touch; exactly matching lines separate change regions.
+When an unpaired gap contains exactly one line on each side, those lines are
+compared for inline highlighting. Larger ambiguous gaps keep conservative line
+alignment within their blue block. A short statement expanded from one line to
+several, or collapsed back to one, is compared as a whole for inline highlights
+when the combined text is similar enough. This preserves the line alignment and
+the inline highlighting length limit.
+
+Multi-panel comparisons show changes from all adjacent pairs. A shared panel
+shows the union of changed lines and words, with overlaps painted once. A line
+that is one-sided in one pair and replaced in another uses replacement blue;
+connectors in each gutter still describe that pair. **Focus selected pair** is off
+by default. Turn it on to show only the selected pair's highlights and connectors,
+then select another gutter to inspect that comparison with its own block colors.
+Toggling focus preserves your scroll position. Previous/next change always follows the selected pair.
+Directory and file views share the **Visible panels** setting (2, 3, 4, or Fit),
+so opening a file or returning to its directory keeps the chosen density.
+New three-way and four-way comparisons start with 3 and 4 panels selected.
+Those counts stay visible even in tight windows; choose **Fit** for automatic
+width-based adjustment. You can still select a smaller count manually.
+
+Bygone matches words first, then uses **edge trimming** inside each replacement:
+leave the longest identical beginning and ending unhighlighted, and highlight
+the remaining middle. The beginning and ending never overlap. If one complete
+text is a prefix or suffix of the other, keep it unhighlighted: `Name` → `NewName`
+shows `Name` → `[New]Name`. If either edge works, or otherwise when matching edges
+overlap, prefer the beginning. Adjacent removed
+and inserted tokens form one replacement until an unchanged token separates them.
+
+Brackets below represent the stronger inline highlight:
+
+| Change | Highlighted result |
+| --- | --- |
+| `oldName` → `newName` | `[old]Name` → `[new]Name` |
+| `nameOld` → `nameNew` | `name[Old]` → `name[New]` |
+| `userCount` → `usersCount` | `userCount` → `user[s]Count` |
+| `userStatisticalCount` → `userMetricsCount` | `user[Statistical]Count` → `user[Metrics]Count` |
+| `oldNameOld` → `newNameNew` | `[oldNameOld]` → `[newNameNew]` |
+
+This handles a single contiguous edit anywhere in a replacement. It does not
+search for unchanged text inside the remaining middle: multiple separated edits
+within one word highlight everything from the first difference through the last.
+It also makes no semantic judgment: `timeoutMs` → `timeoutSeconds` preserves the
+shared final `s`, showing `timeout[M]s` → `timeout[Second]s`.
+
+Highlight boundaries preserve whole displayed Unicode characters, including
+combining accents and emoji. Edge trimming changes inline emphasis, not line
+pairing or block colors. Existing whitespace-only highlighting and limits on
+inline highlighting for long lines still apply.
+
 ## Limitations
 
 - Bygone is intentionally diff-focused; merge tooling is not exposed as a product feature.
@@ -460,7 +467,7 @@ for snapshot/edit safeguards, analysis budgets and reproducible Extension Host t
 
 ## Release Work
 
-The current release checklist and remaining publication blockers are tracked in [RELEASE_PLAN.md](./RELEASE_PLAN.md).
+See [Releasing Bygone](./docs/releasing.md) for validation, packaging, prerequisites, and publication steps.
 
 ## Codebase Guide
 
@@ -468,11 +475,9 @@ Architecture and implementation details are documented in [CODEBASE.md](./CODEBA
 
 ## Walkthrough
 
-A screenshot-based walkthrough using Bygone on its own source tree lives in [docs/walkthrough.md](./docs/walkthrough.md).
+A [15-screen visual walkthrough](./docs/walkthrough.md) introduces the main workflows using a synthetic demonstration repository.
 
 ## Why “Bygone”?
-
-**In short: this project is openly inspired by Meld, and Bygone is meant to carry that visual tradition into a more history-aware tool.**
 
 Meld was a direct inspiration for this project. Its visual diff metaphor is still one of the clearest and most human ways to understand change, and Bygone builds on that lineage while pushing further into revision history.
 

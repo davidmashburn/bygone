@@ -1,8 +1,8 @@
 # Search scopes and semantics
 
-Bygone uses the engine that owns each source. This keeps unsaved editor text,
-filesystem state, Git snapshots, and compiled tours accurate without pretending
-that their regex dialects or lifecycle rules are identical.
+Search behavior depends on the source: an editor model, the filesystem, a Git
+snapshot, or a compiled tour. Use the table below to choose a scope and check
+its query syntax, result limit, and freshness rules.
 
 | Scope | Engine/source | Options | Limit and freshness | Result behavior |
 | --- | --- | --- | --- | --- |

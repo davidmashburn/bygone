@@ -33,11 +33,11 @@ older chapter link takes the reader to the first scene.
 
 A direct link to a step opens that step immediately. The header reports the
 current position as `Scene N of M · Step N of M`, or identifies the overview.
-The reading panel scrolls within a bounded area above the evidence; no Start,
-Resume, or Previous/Next buttons interrupt the flow. Returning from History or
-Compare restores the tour's saved reading position. On narrow screens, the
-navigator becomes an overlay instead of stacking another permanent region
-above the diff.
+The reading panel scrolls within a bounded area above the evidence. Use the
+navigation controls described below to move between steps or optional paths.
+Returning from History or Compare restores the tour's saved reading position.
+On narrow screens, the navigator becomes an overlay instead of stacking another
+permanent region above the diff.
 
 The code view uses the available width for an added or deleted file when only
 one side is present. An empty **Present** view keeps the regular split layout.

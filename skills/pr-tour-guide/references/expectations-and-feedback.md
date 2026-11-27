@@ -1,8 +1,8 @@
 # Expectations and reader feedback
 
-Read this reference for optional audience fields or when a reader supplies a
-captured Bygone concern. General writing and review workflows can use this
-skill, but are not prerequisites for authoring a tour.
+Use this reference to add optional audience fields or investigate a reader's
+captured Bygone concern. The tour-authoring skill can support a broader writing
+or review workflow, but neither workflow is required to author a tour.
 
 ## Handle captured context
 

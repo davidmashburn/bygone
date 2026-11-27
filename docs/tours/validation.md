@@ -1,6 +1,9 @@
 # Tour documentation validation
 
-Rebased on main `ddb13c4c` (0.11.3) before committing. Compilation and all eight
+This historical validation record describes the documentation package prepared
+on 2026-10-29. It does not verify the current checkout or a hosted deployment.
+
+The implementation was rebased on main `ddb13c4c` (0.11.3) before committing. Compilation and all eight
 targeted export, packaging, and desktop-launcher tests passed after the rebase.
 The checked-in capture packages remain the verified original exports below;
 their provenance and hashes were not rewritten to match the newer checkout.

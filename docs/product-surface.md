@@ -1,8 +1,8 @@
 # Product surface overview
 
-This is the internal map of Bygone's user-facing product. Update it whenever a
-command, launch form, comparison mode, tour scene, or release artifact is added
-or materially changed.
+Use this internal map to locate Bygone's user-facing workflows and host
+boundaries. Update it whenever a command, launch form, comparison mode, tour scene,
+or release artifact is added or materially changed.
 
 ## Product boundaries
 
@@ -31,7 +31,7 @@ font. VS Code supplies its host theme and font through the existing variables.
 
 Desktop Explore uses **History · Compare · Historical tour · Deconstructed
 tour** without requiring an authored document. Missing tour buttons open a
-short, editable prompt requesting a v5 tour and referencing the bundled skill and the workspace's
+short, editable prompt requesting a v8 tour and referencing the bundled skill and the workspace's
 repository, revisions, and selected paths. Read instructions exposes the Markdown;
 Save an editable copy and Use my copy support user-owned forks. Desktop prompts
 reference a real filesystem path outside the application archive. Browser prompts

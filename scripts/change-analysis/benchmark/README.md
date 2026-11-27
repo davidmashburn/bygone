@@ -1,9 +1,9 @@
 # Difficult-example correspondence benchmark
 
 This benchmark measures missed and incorrect accepted symbol correspondences in
-44 comparisons. It compares the current exact-only mode with the optional
+44 comparisons. It compares exact-only matching with the optional
 RefactoringMiner engine **plus Bygone's inventory and validation rules**, and
-Bygone Strand, the original compact JS/TS/Python correspondence engine.
+Bygone Strand's JS/TS/Python correspondence engine as measured in these reports.
 
 ## Bygone Strand v1
 
@@ -199,12 +199,14 @@ npm run correspondence:benchmark -- exact /tmp/correspondence-exact-new.json
 
 Output files must not already exist. For the optional engine, follow the
 configuration in [the analysis guide](../README.md), supply a JDK with `javac`
-beside `java`, and use the pinned artifact hash:
+beside `java`, and verify the source checkout and build before calculating your
+jar's digest. Fat-jar bytes can differ across builds; the recorded run's hash
+is not a required checksum for a fresh build.
 
 ```sh
 export MAPPING_JAVA=/absolute/path/to/jdk/bin/java
 export MAPPING_JAR=/absolute/path/to/RM-fat.jar
-export MAPPING_JAR_SHA256=b0bb3d1c45f36cfe6b0364cafe7e70404be501affac237c457ad65e4bd4a7859
+export MAPPING_JAR_SHA256="$(shasum -a 256 "$MAPPING_JAR" | awk '{print $1}')"
 # Optional: choose the Python interpreter explicitly.
 export MAPPING_PYTHON=/absolute/path/to/python3
 npm run correspondence:benchmark -- both /tmp/correspondence-both-new.json

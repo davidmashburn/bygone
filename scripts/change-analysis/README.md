@@ -1,10 +1,10 @@
 # Local correspondence engine
 
-[Bygone Strand](javascript-engine.md) is the local correspondence
-producer. Select it with `--engine bygone-strand` to infer edited continuations,
-moves and renames in JS/TS, Python, Java, Go, Rust, C#, Ruby, PHP, C, Lua, and experimental Mojo without
-a Java runtime. The default and optional
-RefactoringMiner path described below remain available.
+[Bygone Strand](javascript-engine.md) produces symbol correspondence evidence
+locally. Select `--engine bygone-strand` to infer edited continuations, moves,
+and renames in JS/TS, Python, Java, Go, Rust, C#, Ruby, PHP, C, Lua, and
+experimental Mojo without a Java runtime. Exact-only analysis and the optional
+RefactoringMiner adapter remain available.
 
 ## Optional RefactoringMiner adapter
 

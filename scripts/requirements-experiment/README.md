@@ -1,8 +1,9 @@
 # Requirements evidence experiment
 
-A local, non-LLM experiment in requirements-to-evidence bookkeeping. It is not a
-published requirements package or an exposed Bygone UI feature. All example requirements and code
-are synthetic. No PR Reviewer data or code is imported.
+This local experiment links requirements to source evidence without an LLM.
+It is not a published requirements package or an exposed Bygone UI feature.
+All example requirements and code are synthetic; no PR Reviewer data or code
+is imported.
 
 From the repository root:
 
@@ -100,9 +101,11 @@ tour generation. No classes or model backend abstractions are needed.
 - Runs are author-associated with requirements; a passing run does not establish
   that the test proves those requirements. Linked test source is separate from a run.
 - Coverage is file-level linkage, never hunk coverage or a fulfillment percentage.
-- The tour exports linked evidence and mentions gaps in prose; the HTML report
-  retains the full gap and lifecycle view. There is no native requirements panel,
-  authoring UI, external importer, or stable package API yet.
+- The experiment exports linked evidence as a tour and mentions gaps in prose;
+  its HTML report retains the full gap and lifecycle view. It does not provide
+  its own native panel, authoring UI, external importer, or stable package API.
+  For the product's import and inspection workflow, see
+  [Evidence Review](../../docs/evidence-review.md).
 
 The requirements module is compiled with Bygone and its tests run in the root
 suite. The synthetic demo and HTML renderer remain under this experiment directory.

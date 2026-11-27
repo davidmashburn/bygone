@@ -9,7 +9,7 @@ This directory records Bygone's release history as guided, code-connected tours.
 | Matcher refinement | `1d65666..fa0ba84` | [`diff-matching.bygone`](./diff-matching.bygone) | Structural declaration anchors and conservative contextual matching |
 | 0.6 | `v0.5.2..e6e3e05` | [`v0.6.bygone`](./v0.6.bygone) | Multi-pane comparison, diff correctness, Git review, distribution, and the PR Tour Guide |
 
-Run the latest tour from the repository root:
+Run the latest release tour listed here from the repository root:
 
 ```sh
 bygone present --tour tours/v0.8.1.bygone

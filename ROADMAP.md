@@ -1,5 +1,12 @@
 # Roadmap
 
+This early roadmap records the project's original priorities and proposed
+0.1.1–0.3.0 milestones. It is retained as historical context, not a current
+delivery plan. For supported workflows, see the [README](README.md) and
+[product surface overview](docs/product-surface.md); for shipped changes, see
+the [changelog](CHANGELOG.md). Bygone now uses the MIT license, and merge tooling
+is not exposed as a product feature.
+
 Bygone is past the prototype stage. The next work should focus less on adding random capability and more on making the existing product reliable, distributable, and clearly differentiated.
 
 ## 1. Stabilize The Core Diff Experience

@@ -59,8 +59,8 @@ Project references do not provide symbol binding or build output reconstruction.
 
 Limits apply per snapshot: 2,000 source/config files, 1 MiB per file, 16 MiB total
 input and 20,000 dependency/initialization records. Source-ancestor package.json, tsconfig.json and jsconfig.json files, plus their relative config inheritance closure, share the input budget and are read first. Directory imports can load other required package metadata on demand through the same bounds. Unrelated JSON, package files and lockfiles do not consume this budget. Relative inheritance supports transitive and array parents within the same bounds. Only UTF-8 text is parsed.
-The dependency analysis budget is 30 seconds, including standalone Git range
-discovery and both snapshots. It is checked between parsing/resolution operations;
+For the v1 module report, the 30-second analysis budget includes standalone Git
+range discovery and both snapshots. It is checked between parsing/resolution operations;
 it is not a hard interrupt inside the parser. Tour context reuses its pinned range,
 and its ordinary context generation is outside this budget. Git tree enumeration is
 bounded to 16 MiB. Up to 1,000 diagnostics per snapshot are retained with an omitted

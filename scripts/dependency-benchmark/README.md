@@ -1,7 +1,8 @@
 # Dependency evidence validation
 
-This is a reproducible validation of the static JS/TS module graph, not a runtime
-profiler or a human review study. The measured report is
+This harness validates the static JS/TS module graph using reproducible fixtures
+and pinned public sources. It does not measure runtime behavior or human review
+outcomes. The measured report is
 [results-2026-10-26.json](results-2026-10-26.json). It identifies the implementation
 commit, source and bundle hashes, fixture/harness hashes, public repository OIDs,
 Node version, hardware, individual measurements, mismatches and diagnostics.
@@ -36,6 +37,10 @@ speed, or comprehension improvement were measured. Deferred namespace imports
 remain explicitly deferred with unknown evaluation timing.
 
 ## Measured result — 2026-10-26
+
+This section records the original run and its recommendations. The compatibility
+follow-up above supersedes its compiler and metadata limitations; the findings
+below are retained as the historical baseline, not current product blockers.
 
 Implementation `c7219ed06351626b8a65627fbb0427b57c576bbf`, TypeScript 4.9.5,
 Node v26.10.0, macOS arm64, Apple M4, 32 GiB RAM.
@@ -155,8 +160,9 @@ explicit initialization-site oracle, excluding its callback-body calls. Every
 emitted source site in the synthetic cases and selected public files is checked
 against its committed blob, digest, UTF-16 coordinates and link revision.
 
-The malformed-package case is **behavior characterization**, not a correctness
-endorsement. Its fallback is a known limitation described below. A passing
+In the original run, the malformed-package case was **behavior characterization**,
+not a correctness endorsement. The compatibility follow-up replaces that fallback
+with an explicit `invalid-config` contract. In the original report, a passing
 `passed` field means the synthetic contract, characterization and scale checks
 passed. Public capability misses are reported separately and do not affect that
 field; it is not a claim that all public projects are supported.
@@ -189,6 +195,7 @@ memory or latency model.
 
 ## Review-task comparison
 
+This comparison records the original run, before the compatibility follow-up.
 The case records contain questions, source-checked answers, ordinary diff/search
 steps and the graph's contribution. This is a qualitative inspection, not a timed
 user experiment or evidence that navigation effort decreased.

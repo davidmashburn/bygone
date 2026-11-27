@@ -1,6 +1,12 @@
 # Bygone product tour — dependency update 0.11.4
 
-[Open the 44-step tour](tour.html). Chapter 8 adds seven native desktop captures: committed comparisons, file relationships, calls, module initialization, pinned source outside the diff, correspondence-backed call changes, and coverage. These dependency captures were recorded with 0.11.3; the other chapters retain their 0.11.1 captures. The YAML, compiled JSON and standalone HTML package is rebuilt with the 0.11.4 exporter.
+[Open the 44-step tour](tour.html). Chapter 8 adds seven native desktop captures:
+committed comparisons, file relationships, calls, module initialization, pinned
+source outside the diff, correspondence-backed call changes, and coverage.
+
+The dependency captures are from 0.11.3; the other chapters retain their 0.11.1
+screenshots. The YAML, compiled JSON, and standalone HTML package was rebuilt
+with the 0.11.4 exporter.
 
 The screenshots use synthetic code. The Python example is statically parsed, not executed. Its supplied correspondence is explicitly authored for the fixture. The guide does not demonstrate runtime tracing, exhaustive resolution or every language adapter. Use the viewer’s image enlargement control for small text.
 

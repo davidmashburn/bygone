@@ -1,8 +1,9 @@
 # Bygone Strand
 
-A private, reusable Node package for bounded source declaration correspondence.
-It takes path-to-source snapshot maps. It does not read Git, load Bygone artifacts,
-render a UI, or require Java. Publishing is deliberately disabled.
+Strand is a private Node package that matches source declarations across
+snapshots within fixed analysis budgets. Inputs are maps from paths to source
+text. Strand does not read Git, load Bygone artifacts, render a UI, or require
+Java. Publishing is disabled.
 
 ```js
 const { inventorySnapshot, matchStrand } = require('bygone-strand');
@@ -78,6 +79,8 @@ budget and a maximum of `LIMITS.maxRecords` references and pairs.
 Requirements, test executions, review decisions, baseline retention, and Bygone
 artifact validation remain outside Strand. A valid or relocated reference says
 nothing about behavior preservation, requirement fulfillment, or review approval.
+
+## Language coverage
 
 The shared Tree-sitter frontend uses pinned `web-tree-sitter` WebAssembly in a
 bounded Node subprocess. Grammars are local, hash-checked assets; there are no

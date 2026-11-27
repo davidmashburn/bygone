@@ -17,7 +17,9 @@ prescribed reading order.
   more directory trees.
 - Drag files or directories into the window for the same selection-count
   behavior.
-- Start the CLI without paths to get the same blank comparison.
+- Start the CLI without paths outside a Git repository to get the same blank
+  comparison. Inside a repository, a no-path launch opens Git directory history
+  for the current directory.
 
 Writable filesystem panels are labeled **Writable file**. Git revisions,
 history, tours, and supplied snapshots are labeled **Read-only snapshot**.

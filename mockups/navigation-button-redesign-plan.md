@@ -1,6 +1,6 @@
 # Bygone UI Button Redesign Plan
 
-This note reduces the shell to two content axes and five navigation-focused action groups, then records the concrete layout decisions reflected in the mockup.
+This design note organizes the shell around two content axes and five navigation action groups. It records the mockup's layout decisions, not current implementation status. See the [product surface overview](../docs/product-surface.md) for supported behavior.
 
 ## Core Model
 

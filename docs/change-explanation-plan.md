@@ -1,6 +1,6 @@
 # Change Explanation and Presentation Plan
 
-This is a working design note for riffing on how Bygone can speed up understanding and presenting code changes without sacrificing clarity.
+This design note explores how Bygone could help readers understand and present code changes. It records proposals and the product state that motivated them; it is not a specification of current behavior. See the [product surface overview](product-surface.md) for supported workflows.
 
 ## Reframed Product Question
 

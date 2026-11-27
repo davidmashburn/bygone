@@ -1,5 +1,9 @@
 # Links and portable HTML tours
 
+Use a desktop link to reopen a saved local tour at a specific section. Export
+portable HTML when readers need the tour without a local Bygone installation.
+The two forms have different source and internet requirements, described below.
+
 ## Local desktop links
 
 Each title, chapter, scene, and step has a chain icon beside its heading, shown
@@ -16,7 +20,10 @@ These document links open the **current saved document**. A branch named in the
 document may have moved since the link was copied. Use an HTML export when the
 recipient must see a fixed snapshot. Missing documents, modes, or section IDs
 produce an error rather than choosing a different step. Tour format v3 is
-retired: remove its `review` block, set `version: 4`, and recompile.
+retired. Open it in Desktop and choose **Convert and open copy** to preserve
+its review notes in a supported v4 source before recompiling. See the
+[conversion behavior](present.md#generated-and-authored-tours) for preservation
+details and manual-repair limits.
 
 **File → Copy Local Comparison Link** copies a two-revision comparison using
 full commit IDs in panel order. These links preserve the evidence even when

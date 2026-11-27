@@ -6,8 +6,9 @@ exploration, authoring, sharing, VS Code, and the CLI.
 
 ## Open the tour
 
-From this checkout, build and use its CLI so the new image-step renderer is
-available. The installed 0.9.9 release predates this feature.
+From the repository root, build and use the checkout's CLI. The walkthrough was
+created against 0.9.9 plus image-step support; an unmodified 0.9.9 installation
+cannot render it.
 
 ```sh
 npm run compile
@@ -22,10 +23,10 @@ Chapter and scene links open their first image, without a file inventory.
 **Expand image** makes the screenshot larger; Escape closes it. The controls
 inside a screenshot are illustrative, not interactive.
 
-With this branch's build installed, the equivalent command is:
+With this checkout's build installed, substitute its absolute path below:
 
 ```sh
-bygone -C /Users/davmash/code/bygone present --tour docs/visual-walkthrough/walkthrough.bygone
+bygone -C /path/to/bygone present --tour docs/visual-walkthrough/walkthrough.bygone
 ```
 
 ## Read or share without a presentation server

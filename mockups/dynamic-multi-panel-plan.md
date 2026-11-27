@@ -1,8 +1,8 @@
 # Bygone Dynamic Multi-Panel Plan
 
-This note scopes dynamic multi-panel diffing as a first-class compare mode with panel add/remove support and a minimum of one panel.
+This design proposal scopes a dynamic comparison mode with one or more panels and controls to add or remove them. It records the intended design, not implementation status; see the [product surface overview](../docs/product-surface.md) for supported behavior.
 
-The goal is not “three-way, but more.” The goal is a coherent N-panel compare mode whose navigation, copy semantics, and host behavior remain predictable as panels are inserted and removed.
+Navigation, copy behavior, and host behavior should remain predictable as panels are inserted and removed.
 
 ## Summary
 

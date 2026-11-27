@@ -24,7 +24,7 @@ versions are separate; UI fixes do not require rewriting a tour.
 | --- | --- | --- |
 | 1 | Supported | Legacy source and portable compiled manifests |
 | 2 | Supported | Repository-bound manifests, real revision stacks, and endpoint walkthroughs |
-| 3 | Retired | Remove the top-level `review` block, set source `version: 4`, and recompile |
+| 3 | Retired | Use Desktop's **Convert and open copy** to preserve review notes in v4; see [conversion behavior](present.md#generated-and-authored-tours) |
 | 4 | Supported | Independent authored tours and scene directory overviews; no Review Notes |
 | 5 | Supported | Optional opening, conclusion, and chapter previews; explicit overview purpose |
 | 6 | Supported | Optional pinned symbol comparisons in walkthrough stops |
@@ -494,7 +494,12 @@ Steps without a requirement render unchanged. A `gap` status records a
 requirement the author judged unmet at the anchored code; it does not fail
 validation, since the judgment is narrative rather than mechanical.
 
-Only the active step's connection is shown. This keeps relationships useful without adding a permanent second layer of curves to Bygone's diff view. The Tour rail contains only authored scenes; the adjacent Files rail independently lists the complete change set. Browsing a file does not move the narrative, and “Return to tour” restores the file and annotation focused by the current scene.
+## Reader navigation and scene selection
+
+Only the active step's connection is shown. The Tour rail contains authored
+scenes; the adjacent Files rail independently lists the complete change set.
+Browsing a file does not move the narrative. **Return to tour** restores the
+file and annotation focused by the current scene.
 
 The presenter search (`Cmd/Ctrl+Shift+F`) can search narrative and code together
 or restrict either scope. Narrative results open the exact scene or step. Code
@@ -532,9 +537,14 @@ For agent workflows, see [Generating change tours with an LLM](./generating-chan
 `bygone tour reader-packet review.bygone.yaml --json` compiles the source and
 returns a text packet per mode in `modes`. Each packet has `schema_version: 1`,
 a title, ordered `main` nodes, and optional `branches` and `checks`. Nodes contain
-stable `id`, `title`, `text`, and `child_ids`. Select one mode's packet before
-initializing a bounded reader session. The packet contains the full candidate;
-only the parent may read it. Give the skim reader only harness responses.
+stable `id`, `title`, `text`, and `child_ids`.
+
+The command prepares input for a separately configured model-reading experiment;
+it does not start a reader session. In such an experiment, the coordinating
+agent (the parent) selects one mode and keeps its full packet private. A reader
+agent receives only the passages exposed by the experiment's harness, which
+controls navigation and reading limits. Giving that reader the full packet
+would bypass those limits.
 
 This projection uses continuous narration and the reader's titles, branch labels,
 and check statuses. It removes exact repeated title segments and excludes

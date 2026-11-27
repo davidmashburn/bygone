@@ -1,7 +1,7 @@
 # A visual guide to Bygone
 
-Audience: someone opening Bygone for the first time, with enough detail for an
-existing user to discover the larger workflows. Screenshots show Bygone 0.9.9
+This outline plans a guide for first-time users, with enough detail to help
+existing users discover additional workflows. Screenshots show Bygone 0.9.9
 plus the image-step support added for this guide. This is a product walkthrough,
 not a review of the implementation commits.
 

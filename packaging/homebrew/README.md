@@ -14,8 +14,8 @@ cask displays this caveat during installation and respects Homebrew's `--appdir`
 Before publishing:
 
 1. Build and publish release artifacts.
-2. Replace the placeholder all-zero `sha256` values with the actual tarball and DMG checksums.
-3. Adjust the cask URL for the exact artifact name and architecture strategy used by the release.
+2. Refresh the formula and cask versions, artifact URLs, and `sha256` values for the intended release. The checked-in files contain an earlier release's values.
+3. Check that the cask URL matches the release's exact artifact name and architecture.
 4. Run `brew audit --new --formula packaging/homebrew/bygone.rb` and `brew audit --new --cask packaging/homebrew/bygone-desktop.rb` from a tap checkout.
 
 The cask can install the command-line entry automatically through its `binary` stanza. The app menu item `Install Command Line Tools...` remains useful for non-Homebrew installs, manual DMG installs, and repair/reinstall cases.

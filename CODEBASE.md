@@ -5,7 +5,7 @@
 Bygone is a change-understanding tool with a VS Code companion, a standalone Electron app, CLI/agent commands, and a browser presenter. It supports:
 
 - file, directory, revision, branch, and history exploration
-- editable two-way comparisons and read-only multi-panel comparisons
+- editable working-file comparisons and read-only revision snapshots
 - inline and line-level highlighting, connectors, and synchronized scrolling
 - generated and authored change tours with source evidence and narration
 
@@ -18,7 +18,7 @@ The hosts share the browser renderer in [`media/`](./media). Control and domain 
 - **VS Code companion:** Contextual file comparison and history, with desktop handoffs for directories, three or more files, branch review, and the `Open Authored Tour in Desktop` command.
 - **CLI and agent tools:** Launch paths, history and Git-diff modes, `review` and `present`, tour context/validation/compilation/coverage/schema, and shell completions.
 
-Version 2 and version 4 tour sources and compiled manifests are repository-bound: source validation and compilation resolve anchors and Git objects from the originating repository, and the resulting artifacts are not portable. Version 1 manifests remain readable as the legacy portable format. Authored tours are opened from the standalone **Open Authored Tour…** menu or through the CLI and are presented in the repository context that validates them.
+Current tour sources and compiled manifests are repository-bound: validation and compilation resolve anchors and Git objects from the originating repository. Version 1 manifests remain readable as the legacy portable format. For supported versions and export formats, see the [authoring contract](docs/change-tour-format.md) and [sharing guide](docs/sharing-tours.md). Open authored tours from **Open Authored Tour…** in the standalone app or through the CLI, using the repository context that validates them.
 
 ## Top-Level Layout
 
@@ -31,7 +31,7 @@ Version 2 and version 4 tour sources and compiled manifests are repository-bound
   Main orchestration layer for compare commands and history stepping.
 
 - [`diffViewProvider.ts`](./src/diffViewProvider.ts)
-  Owns the VS Code `WebviewViewProvider`, webview HTML, CSP, and message transport.
+  Owns VS Code comparison editor tabs (`WebviewPanel`), webview HTML, CSP, and message transport.
 
 - [`diffEngine.ts`](./src/diffEngine.ts)
   Core diff logic. It also contains a retained internal merge helper that is not exposed as a product feature.
@@ -146,7 +146,7 @@ The remaining media modules provide workspace controls, navigation, search, deco
 - creating a `DiffViewProvider`
 - wiring the provider into the comparator
 - registering all user commands
-- registering the `WebviewViewProvider`
+- registering webview panel serializers for comparison and follow-editor tabs
 - registering a VS Code URI handler for external launches
 
 This file is intentionally thin. It should stay that way.
@@ -202,7 +202,7 @@ The two-way model is used in two different ways:
 
 It handles:
 
-- lazy reveal of the custom sidebar view
+- creating, restoring, and revealing comparison editor tabs
 - initial webview HTML generation
 - CSP and resource URIs
 - queueing messages until the webview signals `ready`

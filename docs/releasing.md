@@ -1,13 +1,14 @@
 # Releasing Bygone
 
-This document describes the current release workflow for Bygone:
+Use this procedure to validate, build, and publish Bygone's release artifacts:
 
 - VS Code extension package (`.vsix`)
 - npm standalone package
 - desktop artifacts
 - Homebrew formula and cask
 
-It is based on the scripts already in this repository. It does not assume any extra tooling beyond what those scripts already call.
+The commands use the repository's release scripts. Check the prerequisites below
+before publishing.
 
 ## Quick Start
 
@@ -19,7 +20,7 @@ npm run standalone:smoke
 npm run release:build
 ```
 
-Publish everything:
+Publish GitHub, npm, and Homebrew releases:
 
 ```bash
 export BYGONE_HOMEBREW_TAP=/path/to/homebrew-tap

@@ -11,9 +11,9 @@ skill's comparison rules. These analysis commands use the review merge base and
 head. Inspect the resolved OIDs before reusing their output: if the merge base
 differs from the intended base, stop and report the mismatch rather than silently
 substituting it. All artifacts below must describe the intended pair. Dirty edits
-are excluded. After local repairs,
-reconcile their diff separately and label earlier artifacts; do not claim those
-artifacts cover the repairs or create commits without authorization.
+are excluded. After local repairs, reconcile their diff separately and label
+earlier artifacts so readers know they do not cover those repairs. Creating
+analysis artifacts does not authorize commits.
 
 To generate new symbol correspondence, locate an available Bygone source checkout
 with its existing build and analysis dependencies. Generation currently uses its

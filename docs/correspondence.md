@@ -1,16 +1,16 @@
 # Try symbol correspondence evidence
 
-This experimental integration connects externally produced symbol mappings to
-Bygone's authoring context and presentation viewer. It does not run a matcher
-or model automatically. RefactoringMiner and Java remain optional external
-research tools; neither is a new Bygone runtime dependency.
+This experimental integration imports symbol mappings into Bygone's authoring
+context and presentation viewer. Analysis runs only when explicitly invoked;
+opening a tour does not run a matcher or model. RefactoringMiner and Java are
+optional external research tools, not Bygone runtime dependencies.
 
 ## Generate evidence in this checkout
 
-The development command inventories changed JS/TS, Python, Java, Go, Rust, C#, Ruby, PHP, C, Lua and
-Mojo regular files from committed
-Git blobs, runs the bounded analysis adapter and imports its result into the
-validated viewer format. It uses the review merge base, just like `present`;
+The development command inventories changed regular files in JS/TS, Python,
+Java, Go, Rust, C#, Ruby, PHP, C, Lua, and Mojo from committed Git blobs. It runs
+the bounded analysis adapter and imports its result into the validated viewer
+format. It uses the review merge base, just like `present`;
 working-tree edits are excluded. No second branch or saved research report is
 required.
 

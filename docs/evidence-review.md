@@ -1,10 +1,10 @@
 # Pinned evidence and live repair
 
-Evidence Review connects a saved requirement to exact Git source, then offers an
-explicit handoff to Bygone's existing synchronized VS Code editor. The saved
-review stays pinned while you edit. This is an inspection aid: a valid source
-reference, a passing recorded command, and a human inspection are separate facts.
-None is an automatic approval or proof that a requirement is fulfilled.
+Evidence Review connects saved requirements to exact Git source and lets you
+hand repairs to Bygone's synchronized VS Code editor. The saved review stays
+pinned while you edit. A valid source reference, a recorded passing command,
+and a human inspection establish different facts; none automatically approves
+the change or proves that a requirement is fulfilled.
 
 ## Authored-tour revision impact
 

@@ -1,6 +1,14 @@
 # Bygone product tour — 0.13.5
 
-[Open the 51-step tour](tour.html). Chapter 9 shows the reader: the introduction, the main path, one optional question, return or continue, checks, and related explanations. Chapter 10 opens **Git → Review Pull Request…** and stops before submit. Earlier chapters keep their 0.11.1 captures, and the dependency chapter keeps its 0.11.3 captures. Reader and pull-request screenshots were captured on 0.13.0. The YAML, compiled JSON, and standalone HTML were built with the 0.13.1 exporter and relabeled 0.13.5; the screenshots did not change.
+[Open the 51-step tour](tour.html). Chapter 9 introduces the reader's main path,
+an optional question, return and continue controls, checks, and related
+explanations. Chapter 10 opens **Git → Review Pull Request…** and stops before
+submission.
+
+The 0.13.5 label does not indicate a new capture. Earlier chapters retain their
+0.11.1 screenshots, the dependency chapter uses 0.11.3 captures, and the reader
+and pull-request screenshots are from 0.13.0. The YAML, compiled JSON, and
+standalone HTML were built with the 0.13.1 exporter and relabeled 0.13.5.
 
 The reader screenshots use a synthetic request handler. The sample test is shown and was not executed. The pull-request capture uses a synthetic two-commit history and does not fetch a pull request or build a version 2 review package. Use the viewer’s image enlargement control for small text.
 
