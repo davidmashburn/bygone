@@ -175,6 +175,8 @@ npx skills add davidmashburn/bygone -s pr-tour-guide -g -y -a cursor codex claud
 
 The skill includes Bygone install instructions for macOS Homebrew, npm, and source checkouts. It also ships inside the `@davmash/bygone` npm package under `skills/pr-tour-guide/`. Source: [`pr-tour-guide` skill](./skills/pr-tour-guide/SKILL.md).
 
+For tour authoring with a repeatable reader trial, install [Generate Bygone Tours](skills/generate-bygone-tours/SKILL.md) with `npx skills add davidmashburn/bygone --skill generate-bygone-tours`. It includes a Python harness for testing what readers recover from the tour.
+
 Contributors should consult the internal [product surface overview](./docs/product-surface.md) before adding a command, mode, tour scene, or packaged artifact.
 
 `bygone tour context [<head>] --base <base>` produces a provider-neutral change dossier with bounded patches, changed ranges, file roles, symbol hints, commits, renames, and explicit binary omissions for an LLM to consume.

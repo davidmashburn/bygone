@@ -1,0 +1,4 @@
+interface:
+  display_name: "Generate Bygone Tours"
+  short_description: "Create evidence-grounded guided code tours"
+  default_prompt: "Use $generate-bygone-tours to turn this Git change into a validated, evidence-grounded Bygone tour."
